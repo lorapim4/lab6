@@ -53,4 +53,5 @@ private:
     BMPFileHeader file_header_;
     BMPInfoHeader info_header_;
     std::vector<std::vector<Pixel>> pixels_;
+    int padding_;
 };
