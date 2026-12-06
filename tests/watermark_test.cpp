@@ -6,7 +6,7 @@
 #include "watermark.hpp"
 
 namespace{
-    const Pixel kRed{255, 0, 0};
+    const Pixel kRed{0, 0, 255};
     const Pixel kGreen{0, 255, 0};
 
     ImageBMP CreateSolidBmp(int32_t w, int32_t h, const Pixel& color){
