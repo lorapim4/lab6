@@ -7,7 +7,7 @@
 namespace {
 
     // Смешение одного канала
-    uint8_t blendChannel(uint8_t orig, uint8_t mark, double alpha) {
+    uint8_t BlendChannel(uint8_t orig, uint8_t mark, double alpha) {
         double value = orig * (1.0 - alpha) + mark * alpha;
 
         return static_cast<uint8_t>(std::clamp(std::lround(value), 0L, 255L));
@@ -15,17 +15,17 @@ namespace {
 
 }  // namespace
 
-Pixel blendPixels(const Pixel& orig, const Pixel& mark, double alpha) {
+Pixel BlendPixels(const Pixel& orig, const Pixel& mark, double alpha) {
     alpha = std::clamp(alpha, 0.0, 1.0);
 
     Pixel result;
-    result.blue = blendChannel(orig.blue, mark.blue, alpha);
-    result.green = blendChannel(orig.green, mark.green, alpha);
-    result.red = blendChannel(orig.red, mark.red, alpha);
+    result.blue = BlendChannel(orig.blue, mark.blue, alpha);
+    result.green = BlendChannel(orig.green, mark.green, alpha);
+    result.red = BlendChannel(orig.red, mark.red, alpha);
     return result;
 }
 
-bool applyWatermark(const ImageBMP& base, const ImageBMP& mark, ImageBMP& result,
+bool ApplyWatermark(const ImageBMP& base, const ImageBMP& mark, ImageBMP& result,
                     double alpha, WatermarkPosition position) {
     const int32_t base_w = base.getWidth();
     const int32_t base_h = base.getHeight();
@@ -59,9 +59,9 @@ bool applyWatermark(const ImageBMP& base, const ImageBMP& mark, ImageBMP& result
     // меняем только область, которую покрывает водяной знак
     for (int32_t y = 0; y < mark_h; ++y) {
         for (int32_t x = 0; x < mark_w; ++x) {
-            
+
             Pixel orig = base.getPixel(x + offset_x, y + offset_y);
-            Pixel blended = blendPixels(orig, mark.getPixel(x, y), alpha);
+            Pixel blended = BlendPixels(orig, mark.getPixel(x, y), alpha);
             result.setPixel(x + offset_x, y + offset_y, blended);
         }
     }
