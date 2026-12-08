@@ -1,4 +1,4 @@
-add_executable(watermark
+add_executable(watermark_tests
     watermark_test.cpp
 )
 

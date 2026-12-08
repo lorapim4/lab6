@@ -10,7 +10,7 @@ namespace{
     const Pixel kGreen{0, 255, 0};
 
     ImageBMP CreateSolidBmp(int32_t w, int32_t h, const Pixel& color){
-        const int padding = (4 - (w-3) % 4) % 4;
+        const int padding = (4 - (w * 3) % 4) % 4;
 
         BMPInfoHeader info;
         info.width = w;
@@ -33,7 +33,7 @@ namespace{
             }
             out.write(zeros, padding);
         }
-        
+        out.close();
 
         ImageBMP img;
         EXPECT_TRUE(img.load(path.string()));
